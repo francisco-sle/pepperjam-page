@@ -8,6 +8,13 @@
    Spanish. The browser only downloads it when a note needs one. */
 @import '@fontsource/patrick-hand/latin-400.css';
 
+/* Lazydog: chunky hand-lettered display font for tabs, titles and buttons */
+@font-face {
+  font-family: 'Lazydog';
+  src: url('../assets/fonts/Lazydog.woff') format('woff');
+  font-display: swap;
+}
+
 /*
   Design system — one look everywhere:
   - Fredoka for everything, Gaegu only for small handwritten notes
@@ -44,6 +51,8 @@
 
   --font-round: 'Fredoka', 'Nunito', system-ui, sans-serif;
   --font-hand: 'Gaegu', 'Patrick Hand', 'Comic Sans MS', cursive;
+  --font-display: 'Lazydog', 'Fredoka', system-ui, sans-serif;
+  --pink: #f5aac4; /* bows and blossoms */
 
   --line: 2.5px solid var(--ink);
   --radius: 18px;

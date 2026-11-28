@@ -3,7 +3,7 @@ import { site } from '../content/site'
 import { useI18n } from '../i18n'
 import Artwork from '../components/Artwork'
 import Doodle from '../components/Doodle'
-import { Mount, Scrap } from '../components/Scrapbook'
+import { Mount, Scrap, Washi } from '../components/Scrapbook'
 import './About.css'
 
 export function AboutPortrait() {
@@ -11,16 +11,15 @@ export function AboutPortrait() {
   return (
     <div className="about-portrait">
       <h2 className="page-title">
-        <Doodle kind="jar" size={30} /> {t('sections.about')}
+        <Doodle kind="sakura" size={30} /> {t('sections.about')}
       </h2>
       <figure className="polaroid polaroid--big">
-        <Mount kind="tape" color="var(--mustard)" className="tape--dots" />
-        <Mount kind="tape" color="var(--matcha)" className="tape--cross" />
+        <Washi pattern="hearts" className="tape--hearts" />
+        <Washi pattern="dots" className="tape--dots" />
         <Artwork src={about.image} alt={t('about.portraitAlt')} tint="peach" doodle="jar" label={t('about.portraitLabel')} />
         <figcaption>{t('about.portraitCaption')}</figcaption>
       </figure>
-      <Doodle kind="frog" size={56} sticker className="sticker sticker--frog" />
-      <Doodle kind="strawberry" size={40} sticker className="sticker sticker--berry" />
+      <Doodle kind="bow" size={56} sticker className="sticker sticker--bow" />
       <Doodle kind="sparkle" size={26} className="sticker sticker--spark1" />
       <Doodle kind="sparkle" size={18} className="sticker sticker--spark2" />
     </div>
@@ -43,7 +42,9 @@ export function AboutBio() {
               <span className="name-plate">{about.name}</span>
               <span className="dialogue__role">{t('about.role')}</span>
             </div>
-            <Mount kind="tape" className="tape--grid" />
+            <Washi pattern="bunnies" className="tape--bunnies" />
+            <Mount kind="tape" color="var(--mustard)" className="tape--corner tape--corner-b" />
+            <Mount kind="tape" color="var(--pink)" className="tape--corner tape--corner-a" />
           </>
         }
       >
@@ -54,18 +55,24 @@ export function AboutBio() {
           ))}
         </div>
 
-        <ul className="skills" aria-label={t('about.skillsLabel')}>
-          {about.skills.map((s) => (
-            <li key={s.id}>
-              <span className="skills__label">{t(`about.skills.${s.id}`)}</span>
-              <span className="skills__hearts" aria-label={t('about.hearts', { count: s.hearts, max: 5 })}>
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Heart key={i} filled={i < s.hearts} />
-                ))}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className="skills-row">
+          <ul className="skills" aria-label={t('about.skillsLabel')}>
+            {about.skills.map((s) => (
+              <li key={s.id}>
+                <span className="skills__label">{t(`about.skills.${s.id}`)}</span>
+                <span className="skills__hearts" aria-label={t('about.hearts', { count: s.hearts, max: 5 })}>
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <Heart key={i} filled={i < s.hearts} />
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="tulip-card" aria-hidden="true">
+            <span className="tulip-card__tape" />
+            <Doodle kind="tulip" />
+          </div>
+        </div>
 
         <dl className="facts">
           {about.facts.map((id) => (

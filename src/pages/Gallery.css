@@ -48,7 +48,8 @@
 
 .gallery-page__note--left .scrap__paper {
   font-family: var(--font-hand);
-  font-size: 1.3em;
+  font-size: 1.05em;
+  padding: 1em 1.8em 0.7em 2.3em;
 }
 
 .gallery-page__note--left .page-note {
@@ -64,13 +65,18 @@
 
 .gallery-page__note--right {
   left: 3%;
-  top: 59%;
-  width: 34%;
+  top: 58%;
+  width: 36%;
   rotate: -3deg;
 }
 
 .gallery-page__note--right .scrap__paper {
   padding: 1em 0.9em 0.9em;
+}
+
+.gallery-page__note--right .page-note {
+  font-size: 1.05em;
+  line-height: 1.25;
 }
 
 .squiggle-arrow {

@@ -13,7 +13,7 @@ import './Gallery.css'
 // each held down a different way, like a real scrapbook.
 const LAYOUT = {
   left: [
-    { left: 0, top: 1, width: 46, height: 56, rotate: -3, mount: 'tape', color: 'var(--peach)' },
+    { left: 0, top: 1, width: 46, height: 56, rotate: -3, mount: 'tape', pattern: 'stars' },
     { left: 57, top: 4, width: 38, height: 33, rotate: 3.5, mount: 'pin', color: 'var(--rust)' },
     { left: 51, top: 45, width: 47, height: 52, rotate: -1.5, mount: 'corners', color: 'var(--matcha)' },
   ],
@@ -30,8 +30,8 @@ const STICKERS = {
     { kind: 'star', left: 92, top: 36, size: 8, rotate: 12 },
   ],
   right: [
-    { kind: 'flower', left: 80, top: 6, size: 12, rotate: 10 },
-    { kind: 'sparkle', left: 30, top: 88, size: 7, rotate: 0 },
+    { kind: 'cherry', left: 75, top: 34, size: 19, rotate: 8 },
+    { kind: 'sparkle', left: 30, top: 86, size: 9, rotate: 0 },
   ],
 }
 
@@ -93,7 +93,7 @@ export default function GalleryPage({ spread, side }) {
             onClick={(e) => { playPeel(); openArt(index, measurePhoto(e.currentTarget)) }}
             aria-label={t('gallery.open', { title })}
           >
-            <Mount kind={slot.mount} color={slot.color} />
+            <Mount kind={slot.mount} color={slot.color} pattern={slot.pattern} />
             <Artwork src={piece.image} alt={title} tint={piece.tint} doodle={piece.doodle} label={null} />
             <span className="polaroid__caption">{title}</span>
           </motion.button>

@@ -5,6 +5,8 @@ import { pages } from '../pages'
 import { useI18n } from '../i18n'
 import './Tabs.css'
 
+const FLAG = 'M0 0 H100 L88 30 L100 60 H0Z'
+
 /**
  * Divider tabs sticking out of the sketchbook.
  * Like a real tabbed notebook: tabs of sections you've already flipped past
@@ -61,7 +63,7 @@ export default function Tabs({ sections, current, spread, onSelect, single }) {
               role="tab"
               aria-selected={active}
               className={`tab tab--${side} tab--${s.color} ${active ? 'is-active' : ''}`}
-              style={{ top: `calc(9% + ${i} * 68px)`, ...slot(s.id, side) }}
+              style={{ top: `calc(5% + ${i} * 7.1cqw)`, ...slot(s.id, side) }}
               onClick={() => onSelect(i)}
               initial={{ x: -70 * out, opacity: 0 }}
               animate={{
@@ -73,7 +75,12 @@ export default function Tabs({ sections, current, spread, onSelect, single }) {
               whileHover={{ x: (active ? 14 : 8) * out }}
               whileTap={{ scale: 0.95 }}
             >
-              <span className="tab__icon"><Doodle kind={s.icon} size={26} /></span>
+              {/* ribbon flag with a swallowtail notch on its outer end */}
+              <svg className="tab__flag" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+                <path className="tab__flag-shadow" d={FLAG} />
+                <path className="tab__flag-cloth" d={FLAG} />
+              </svg>
+              <span className="tab__icon"><Doodle kind={s.icon} size={28} /></span>
               <span className="tab__label">{label(s)}</span>
             </motion.button>
           )

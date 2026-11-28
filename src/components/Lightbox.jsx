@@ -397,7 +397,7 @@ function Flyer({ flight, onDone }) {
             '--art-radius': artRadius,
           }}
         >
-          <div className={`artwork ${piece.image ? '' : `artwork--placeholder tint-${piece.tint}`}`}>
+          <div className={`artwork tint-${piece.tint} ${piece.image ? 'artwork--art' : 'artwork--placeholder'}`}>
             {piece.image ? (
               <img src={piece.image} alt="" draggable="false" />
             ) : (

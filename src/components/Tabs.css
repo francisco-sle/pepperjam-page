@@ -36,30 +36,100 @@
   border-radius: 50%;
 }
 
+.tab__label {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Side tabs: a ribbon flag, doodle over its name. Sized in cqw of the book,
+   so they keep their size next to the book on any screen. */
+.tab--left,
 .tab--right {
-  /* the inner end stays hidden under the sheets even when the tab slides out */
-  left: calc(100% - 44px);
-  width: 196px;
-  justify-content: flex-end;
-  border-radius: 0 16px 16px 0;
-  padding-left: 26px;
+  --hidden: 3.7cqw; /* the inner end stays under the sheets even when it slides out */
+  width: calc(10.8cqw + var(--hidden));
+  height: 6.6cqw;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25cqw;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font-size: max(10px, 1.3cqw);
+  line-height: 1;
+}
+
+.tab--right {
+  left: calc(100% - var(--hidden));
+  padding: 0 1.4cqw 0 var(--hidden);
 }
 
 .tab--left {
-  right: calc(100% - 44px);
-  width: 196px;
-  flex-direction: row-reverse;
-  justify-content: flex-end;
-  border-radius: 16px 0 0 16px;
-  padding-right: 26px;
+  right: calc(100% - var(--hidden));
+  padding: 0 var(--hidden) 0 1.4cqw;
+}
+
+.tab--left .doodle,
+.tab--right .doodle {
+  width: 3.8cqw;
+  height: 3.8cqw;
+}
+
+.tab__flag {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tab--left .tab__flag {
+  scale: -1 1;
+}
+
+.tab__flag path {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+
+.tab__flag-cloth {
+  fill: var(--tab);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.tab__flag-shadow {
+  fill: rgb(107 74 54 / 0.14);
+  translate: 0 4px;
+}
+
+.tab--left .tab__icon,
+.tab--right .tab__icon {
+  width: auto;
+  height: auto;
+  background: none;
+  border: 0;
 }
 
 .tab.is-active {
   background: color-mix(in srgb, var(--tab) 55%, white);
 }
 
-.tab.is-active .tab__icon {
+.tab--left.is-active,
+.tab--right.is-active {
+  background: none;
+}
+
+.tab--top.is-active .tab__icon {
   background: var(--tab);
+}
+
+/* the mushroom on the gallery tab is a lavender toadstool */
+.tab--matcha .doodle {
+  --cap: #c7a7e6;
+  --spot: #fffaf3;
 }
 
 .tab--cocoa { --tab: var(--cocoa); }

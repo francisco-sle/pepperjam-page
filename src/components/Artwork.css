@@ -20,6 +20,16 @@
   place-items: center;
   align-content: center;
   gap: 4%;
+}
+
+/* real art sits whole on the gingham mat, like the stickers it is */
+.artwork--art img {
+  object-fit: contain;
+  padding: 3%;
+}
+
+.artwork--placeholder,
+.artwork--art {
   background-color: var(--tint-light);
   /* soft gingham */
   background-image:

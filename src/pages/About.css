@@ -1,5 +1,6 @@
 .about-portrait {
   position: relative;
+  margin-top: -0.8em;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -8,8 +9,8 @@
 .polaroid--big {
   flex: 1;
   min-height: 0;
-  width: 86%;
-  margin: 0.4em auto 0;
+  width: 89%;
+  margin: 0 auto 0;
   rotate: -2deg;
 }
 
@@ -18,19 +19,11 @@
   min-height: 0;
 }
 
-.sticker--frog {
-  width: 17cqw;
+.sticker--bow {
+  width: 18cqw;
   height: auto;
-  right: 0;
-  bottom: 2%;
-  rotate: 8deg;
-}
-
-.sticker--berry {
-  width: 12cqw;
-  height: auto;
-  left: 2%;
-  bottom: 9%;
+  left: -3%;
+  bottom: 6%;
   rotate: -12deg;
 }
 
@@ -53,7 +46,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1em;
+  gap: 0.8em;
 }
 
 /* Bio, on a torn-off piece of graph paper */
@@ -65,7 +58,7 @@
 }
 
 .dialogue .scrap__paper {
-  padding: 2em 1.3em 1.1em;
+  padding: 1.7em 1.3em 1em;
 }
 
 .dialogue__head {
@@ -81,14 +74,14 @@
 
 .name-plate {
   font-weight: 600;
-  font-size: 0.95em;
-  padding: 0.1em 0.9em;
+  font-size: 0.8em;
+  padding: 0.05em 0.9em;
   background: var(--cocoa);
   border: var(--line);
   border-radius: 999px;
 }
 
-@container (max-width: 400px) {
+@container (max-width: 300px) {
   .dialogue__role {
     display: none;
   }
@@ -97,7 +90,7 @@
 .dialogue__role {
   white-space: nowrap;
   font-family: var(--font-hand);
-  font-size: 1.2em;
+  font-size: 0.9em;
   color: var(--ink-soft);
   line-height: 1.2;
   background: #fffdf9;
@@ -107,9 +100,9 @@
 }
 
 .dialogue__greeting {
-  font-size: 1.4em;
+  font-size: 1.15em;
   font-weight: 700;
-  margin-bottom: 0.35em;
+  margin-bottom: 0.5em;
   color: var(--rust-dark);
 }
 
@@ -122,20 +115,22 @@
 }
 
 .bio-card {
-  padding: 2.4em 1.3em 1.7em;
+  padding: 2.1em 1.4em 2em;
   margin-bottom: 0.9em;
+  font-size: 0.85em;
 }
 
 .dialogue__text {
-  line-height: 1.45;
+  line-height: 1.5;
   margin-bottom: 0.55em;
 }
 
 .skills {
   list-style: none;
   margin: 0;
-  padding: 1.3em 1.3em;
+  padding: 1.4em 1.5em;
   width: fit-content;
+  font-size: 0.85em;
   display: grid;
   grid-template-columns: auto auto;
   column-gap: 1.5em;
@@ -146,6 +141,7 @@
 .skills li {
   display: contents;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .skills__hearts {
@@ -169,7 +165,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4em;
-  margin: 0.8em 0 0;
+  margin: 0.7em 0 0;
+  font-size: 0.85em;
 }
 
 .facts > div {
@@ -194,7 +191,13 @@
 }
 
 .about-cta {
-  font-size: 1.05em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.4em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.55em 1.1em 0.55em 1.25em;
+  margin-top: 0.5em;
   flex: none;
 }
 
@@ -217,93 +220,124 @@
   object-fit: contain;
 }
 
-/* Two opaque washi strips, as in the sketch: polka-dot on top, crosshatch bottom-left.
-   The strip itself carries the drop shadow; the inner <i> is the torn, clipped paper. */
-.polaroid--big .tape,
-.dialogue > .tape {
-  width: 32%;
-  max-width: none;
-  height: auto;
-  aspect-ratio: 4.6 / 1;
-  background: none;
-  clip-path: none;
-  filter: drop-shadow(1px 2px 1px rgb(107 74 54 / 0.35));
-}
-
-.polaroid--big .tape i,
-.dialogue > .tape i {
-  position: absolute;
-  inset: 0;
-}
-
-/* straddles the top edge, right of centre */
-.tape--dots {
+/* Washi strips: lavender hearts over the top edge, yellow dots over the bottom */
+.tape--hearts {
+  --h: 6.4cqw;
+  --ar: 4.2;
   top: 0;
-  left: 54%;
-  translate: 0 -50%;
-  rotate: 1deg;
+  left: 50%;
+  translate: 0 -55%;
+  rotate: -2deg;
 }
 
-/* pale yellow with staggered blue polka dots */
-.tape--dots i {
-  /* straight left side, small saw-tooth nicks low on the right */
-  clip-path: polygon(0 0, 100% 0, 100% 32%, 98% 42%, 100% 52%, 98% 64%, 100% 74%, 98% 88%, 100% 100%, 0 100%);
-  background:
-    radial-gradient(circle, #8fd8e0 2px, transparent 2.5px) 0 0 / 14px 18px,
-    radial-gradient(circle, #8fd8e0 2px, transparent 2.5px) 7px 9px / 14px 18px,
-    #fafbc6;
-}
-
-/* straddles the bottom edge, bottom-left */
-.tape--cross {
+.tape--dots {
+  --h: 6.6cqw;
+  --ar: 4.7;
   top: auto;
   bottom: 0;
-  left: 11%;
+  left: 6%;
   translate: 0 50%;
-  rotate: 2deg;
-}
-
-/* teal diamond lattice */
-.tape--cross i {
-  /* left edge cut at a slant with a couple of nicks, right side nearly straight */
-  clip-path: polygon(0 0, 100% 0, 100% 30%, 99% 38%, 100% 100%, 4.5% 100%, 2.5% 86%, 4% 74%, 1% 60%, 2.5% 48%, 0 36%);
-  background:
-    linear-gradient(to top right, transparent calc(50% - 1.5px), #a6dfd7 calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)) 0 0 / 16% 74%,
-    linear-gradient(to bottom right, transparent calc(50% - 2px), #b3e5de calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)) 0 0 / 16% 74%,
-    #8dd0c8;
+  rotate: 1.5deg;
 }
 
 /* Instax-style frame: roomy sides, deep bottom ledge */
 .polaroid--big {
-  padding: 1.5em 1.5em 0;
+  padding: 1.6em 1.6em 0;
 }
 
 .polaroid--big figcaption {
   flex: none;
-  min-height: 5.5em;
+  min-height: 4.3em;
   display: grid;
   place-items: center;
   padding: 0.5em 0;
   font-family: var(--font-hand);
-  font-size: 1.15em;
+  font-size: 1em;
   color: var(--ink-soft);
 }
 
-/* mint grid tape holding the sheet down, bottom-right */
-.tape--grid {
-  top: auto;
-  bottom: 0;
-  left: 66%;
-  translate: 0 22%;
-  rotate: 2.5deg;
+/* green bunny washi across the top-right corner, kept on the page */
+.tape--bunnies {
+  --h: 6.6cqw;
+  --ar: 3.9;
+  top: -0.9em;
+  left: auto;
+  right: -2em;
+  translate: 0 0;
+  rotate: 18deg;
 }
 
-.tape--grid i {
-  clip-path: polygon(0 0, 100% 0, 99% 30%, 100% 60%, 98.5% 100%, 0 100%, 1.5% 70%, 0 40%, 1% 15%);
-  background:
-    /* bright vertical line every 2 squares, faint one between, thin horizontals */
-    linear-gradient(90deg, #d2f6f0 1.5px, transparent 1.5px) 0 0 / 13.33% 100%,
-    linear-gradient(90deg, #a9e3da 0.75px, transparent 0.75px) 0 0 / 6.67% 100%,
-    linear-gradient(#a9e3da 1.5px, transparent 1.5px) 0 0 / 100% 31%,
-    #8dd9cc;
+/* two see-through strips over the paper's bottom-right corner, pink over yellow.
+   Each is centred on the corner, then nudged by --dx/--dy and turned. */
+.dialogue > .tape--corner {
+  top: 100%;
+  left: 100%;
+  width: var(--len);
+  max-width: none;
+  height: var(--thick);
+  translate: calc(-50% + var(--dx)) calc(-50% + var(--dy));
+  background: color-mix(in srgb, var(--tape) 72%, transparent);
+  clip-path: polygon(1.5% 0, 98% 0, 100% 18%, 98.5% 36%, 100% 55%, 98% 74%, 99.5% 100%,
+    2% 100%, 0 80%, 1.8% 62%, 0 44%, 2% 26%, 0.5% 10%);
+}
+
+.tape--corner i {
+  display: none;
+}
+
+.dialogue > .tape--corner-a {
+  --len: 16.3cqw;
+  --thick: 6cqw;
+  --dx: -2.5cqw;
+  --dy: 0.3cqw;
+  rotate: -45deg;
+}
+
+.dialogue > .tape--corner-b {
+  --len: 15.8cqw;
+  --thick: 5.8cqw;
+  --dx: -6.7cqw;
+  --dy: -1.4cqw;
+  rotate: -58deg;
+}
+
+/* skills card with a little pinned-up tulip drawing beside it */
+.skills-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+}
+
+.tulip-card {
+  position: relative;
+  flex: none;
+  width: 24%;
+  aspect-ratio: 2 / 3;
+  display: grid;
+  place-items: center;
+  margin: -2.6em 2cqw 0 auto;
+  background: #fffdf9;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: var(--lift);
+  rotate: 1deg;
+}
+
+.tulip-card .doodle {
+  width: 100%;
+  margin-top: 6%;
+  height: auto;
+}
+
+/* small kraft strip holding the card up */
+.tulip-card__tape {
+  position: absolute;
+  top: -0.9em;
+  left: 50%;
+  translate: -50% 0;
+  width: 1em;
+  height: 1.9em;
+  background: #ead3ad;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
 }

@@ -171,3 +171,72 @@
   stroke: #dfe3f6;
   stroke-width: 2.5;
 }
+
+/* ---------- Washi tape ---------- */
+
+/* size knobs: --h (thickness) and --ar (length / thickness) */
+.washi {
+  --h: 6cqw;
+  --ar: 4.2;
+}
+
+.tape.washi {
+  width: auto;
+  max-width: none;
+  height: var(--h);
+  aspect-ratio: var(--ar);
+  background: none;
+  clip-path: none;
+}
+
+.washi i,
+.washi svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.washi i {
+  /* exactly three motifs spread along the strip, between the torn ends */
+  background-repeat: space no-repeat;
+  background-position: center;
+  background-size: calc(100% / 3.2) auto;
+  background-origin: content-box;
+  padding: 0 6%;
+}
+
+.washi svg {
+  overflow: visible;
+}
+
+.washi polygon {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.washi--hearts i {
+  background-color: #c6aade;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 1 32 20'%3E%3Cpath d='M15 19 C15 19 4 13 4 7.5 A5 5 0 0 1 15 6 A5 5 0 0 1 26 7.5 C26 13 15 19 15 19Z' fill='%23fbf0dc' stroke='%236b4a36' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.washi--stars i {
+  background-color: #c6aade;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 0 40 24'%3E%3Cpath d='M15 2.5 L18 9 L25 9.6 L19.7 14.2 L21.3 21 L15 17.4 L8.7 21 L10.3 14.2 L5 9.6 L12 9Z' fill='%23f7d98a' stroke='%236b4a36' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.washi--bunnies i {
+  background-color: #93a57a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='9 0 32 26'%3E%3Cg fill='%23fffaf3' stroke='%236b4a36' stroke-width='1.1'%3E%3Cellipse cx='16.5' cy='8' rx='2.4' ry='6'/%3E%3Cellipse cx='23.5' cy='8' rx='2.4' ry='6'/%3E%3Cellipse cx='20' cy='16.5' rx='8.5' ry='6.5'/%3E%3C/g%3E%3Cg fill='%236b4a36'%3E%3Ccircle cx='17' cy='16' r='0.9'/%3E%3Ccircle cx='23' cy='16' r='0.9'/%3E%3C/g%3E%3Cpath d='M38 14 l1 2 l2 1 l-2 1 l-1 2 l-1 -2 l-2 -1 l2 -1Z' fill='%23fffaf3'/%3E%3C/svg%3E");
+}
+
+.washi--dots i {
+  padding: 0;
+  background:
+    radial-gradient(circle, #fffaf3 18%, transparent 22%) 0 0 / calc(var(--h) / 1.6) calc(var(--h) / 1.6),
+    radial-gradient(circle, #fffaf3 18%, transparent 22%) calc(var(--h) / 3.2) calc(var(--h) / 3.2) / calc(var(--h) / 1.6) calc(var(--h) / 1.6),
+    #f6cc45;
+}

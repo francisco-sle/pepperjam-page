@@ -87,13 +87,37 @@ export function Scrap({ kind = 'lined', torn = ['top'], seed = 1, label, classNa
   )
 }
 
+// A washi strip's outline in % of its box: straight sides, hand-torn ends with a few
+// uneven teeth, different on each side
+const WASHI_EDGE = [
+  [3.5, 0], [96, 0], [99.5, 14], [96.8, 30], [100, 47], [96.5, 63], [99.2, 81], [97, 100],
+  [3, 100], [0, 84], [4.2, 68], [0.8, 50], [4, 33], [0, 17],
+]
+const WASHI_CLIP = `polygon(${WASHI_EDGE.map(([x, y]) => `${x}% ${y}%`).join(',')})`
+
+/**
+ * Patterned washi tape (pattern: 'hearts' | 'stars' | 'bunnies' | 'dots'),
+ * cut with zig-zag ends and outlined in ink like everything else.
+ */
+export function Washi({ pattern, className = '' }) {
+  return (
+    <span className={`tape washi washi--${pattern} ${className}`} aria-hidden="true">
+      <i style={{ clipPath: WASHI_CLIP }} />
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon points={WASHI_EDGE.map((p) => p.join(',')).join(' ')} />
+      </svg>
+    </span>
+  )
+}
+
 const CLIP = 'M15 18 V44 A5 5 0 0 1 5 44 V10 A7 7 0 0 1 19 10 V40 A2 2 0 0 1 15 40'
 
 /**
  * What holds a photo to the page.
- * kind: 'tape' | 'corners' | 'pin' | 'clip'
+ * kind: 'tape' | 'corners' | 'pin' | 'clip' (a tape with a `pattern` is a Washi)
  */
-export function Mount({ kind = 'tape', color = 'var(--peach)', className = '' }) {
+export function Mount({ kind = 'tape', color = 'var(--peach)', pattern, className = '' }) {
+  if (kind === 'tape' && pattern) return <Washi pattern={pattern} className={className} />
   if (kind === 'tape') return <span className={`tape ${className}`} style={{ '--tape': color }} aria-hidden="true"><i /></span>
   if (kind === 'corners') {
     return (

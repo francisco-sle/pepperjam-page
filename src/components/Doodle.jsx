@@ -11,7 +11,11 @@ const C = {
   caramel: 'var(--caramel)',
   paper: 'var(--paper)',
   cocoa: 'var(--cocoa)',
+  pink: 'var(--pink)',
 }
+
+// one notched cherry-blossom petal, pointing up from the middle
+const PETAL = 'M32 32 C25 27 22 16 26 9 L32 13 L38 9 C42 16 39 27 32 32Z'
 
 const shapes = {
   flower: (
@@ -52,10 +56,10 @@ const shapes = {
   mushroom: (
     <>
       <path d="M24 34 H40 V48 A8 8 0 0 1 24 48Z" fill={C.paper} />
-      <path d="M7 34 C7 18 19 10 32 10 C45 10 57 18 57 34Z" fill={C.rust} />
-      <circle cx="22" cy="23" r="3.5" fill={C.paper} />
-      <circle cx="36" cy="18" r="3" fill={C.paper} />
-      <circle cx="45" cy="27" r="3.5" fill={C.paper} />
+      <path d="M7 34 C7 18 19 10 32 10 C45 10 57 18 57 34Z" fill="var(--cap, var(--rust))" />
+      <circle cx="22" cy="23" r="3.5" fill="var(--spot, var(--paper))" />
+      <circle cx="36" cy="18" r="3" fill="var(--spot, var(--paper))" />
+      <circle cx="45" cy="27" r="3.5" fill="var(--spot, var(--paper))" />
     </>
   ),
   star: (
@@ -91,6 +95,45 @@ const shapes = {
     <>
       <path d="M32 4 Q34 13 38 21 Q43 15 50 13 Q49 17 57 19 Q51 27 43 33 Q49 37 53 45 Q44 42 36 46 L32 49 L28 46 Q19 43 11 44 Q15 37 21 33 Q13 26 7 21 Q15 18 14 13 Q21 15 26 21 Q30 13 32 4Z" fill="var(--leaf, var(--rust))" />
       <path d="M32 61 C31 50 32 30 32 12 M32 41 Q41 33 50 20 M32 41 Q23 33 14 21 M32 46 Q41 43 48 43 M32 46 Q23 43 15 43" strokeWidth="1.8" />
+    </>
+  ),
+  sakura: (
+    <>
+      {[0, 72, 144, 216, 288].map((a) => (
+        <path key={a} d={PETAL} transform={`rotate(${a} 32 32)`} fill={C.pink} />
+      ))}
+      {[36, 108, 180, 252, 324].map((a) => (
+        <path key={a} d="M32 32 V24" transform={`rotate(${a} 32 32)`} strokeWidth="1.8" />
+      ))}
+    </>
+  ),
+  bow: (
+    <>
+      <path d="M29 34 L19 56 L26 53 L29 58 L34 36Z" fill={C.pink} />
+      <path d="M35 34 L45 56 L38 53 L35 58 L30 36Z" fill={C.pink} />
+      <path d="M29 27 C21 13 6 14 6 25 C6 37 21 37 29 33Z" fill={C.pink} />
+      <path d="M35 27 C43 13 58 14 58 25 C58 37 43 37 35 33Z" fill={C.pink} />
+      <path d="M13 24 C16 21 20 22 22 26 M51 24 C48 21 44 22 42 26" strokeWidth="1.8" />
+      <rect x="26.5" y="24" width="11" height="13" rx="4.5" fill={C.pink} />
+    </>
+  ),
+  tulip: (
+    <>
+      <path d="M32 35 C32 45 31 53 29 62" strokeWidth="5.5" />
+      <path d="M32 35 C32 45 31 53 29 62" stroke={C.matcha} strokeWidth="2.6" />
+      <path d="M30 53 C20 55 10 49 6 39 C18 37 27 43 30 53Z" fill={C.matcha} />
+      <path d="M31 47 C40 45 50 37 55 29 C43 29 35 37 31 47Z" fill={C.matcha} />
+      <path d="M14 14 C14 7 20 5 24 9 C26 2 38 2 40 9 C44 5 50 7 50 14 C51 28 43 36 32 36 C21 36 13 28 14 14Z" fill={C.rust} />
+      <path d="M24 9 C24 20 27 30 32 36 M40 9 C40 20 37 30 32 36" strokeWidth="1.8" />
+    </>
+  ),
+  cherry: (
+    <>
+      <path d="M22 42 C24 30 30 18 44 8 M44 42 C44 30 44 18 44 8" fill="none" />
+      <path d="M44 9 C49 3 58 3 61 8 C56 13 48 13 44 9Z" fill={C.matcha} />
+      <circle cx="20" cy="47" r="11" fill={C.pink} />
+      <circle cx="44" cy="49" r="11" fill={C.pink} />
+      <path d="M14 44 A6 6 0 0 1 18 40 M38 46 A6 6 0 0 1 42 42" stroke={C.paper} strokeWidth="2.5" fill="none" />
     </>
   ),
   sparkle: <path d="M32 6 C34 24 40 30 58 32 C40 34 34 40 32 58 C30 40 24 34 6 32 C24 30 30 24 32 6Z" fill={C.mustard} />,

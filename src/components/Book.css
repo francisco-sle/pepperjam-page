@@ -429,11 +429,18 @@
 
 /* The turning sheet (its front and back page) and PageFlip's shadows for it
    travel from the top of one pile to the top of the other as --turn goes
-   0 → 1 (see Book.jsx). Each resting page's own place is set by Book.jsx. */
+   0 → 1 (see Book.jsx). Each resting page's own place is set by Book.jsx.
+   --turn changes every frame, so it isn't inherited: only the book's own
+   frame takes it, not what's on the pages, or every frame would restyle
+   every element on every page. */
 @property --turn {
   syntax: '<number>';
-  inherits: true;
+  inherits: false;
   initial-value: 0;
+}
+
+.book__pages :not(.page__content *) {
+  --turn: inherit;
 }
 
 .pf-host .pf-page.is-turning,

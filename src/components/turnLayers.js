@@ -26,6 +26,7 @@ export function trackTurnLayers(book) {
   let raf = 0
   let front = null
   let under = null
+  let size = [0, 0]
 
   // PageFlip finds its shadow once and keeps restyling it, so it can be moved
   // into a layer of our own that does the cutting (once PageFlip has built it)
@@ -62,14 +63,18 @@ export function trackTurnLayers(book) {
       under = u
       front.classList.add('pf-turn-front')
       under.classList.add('pf-turn-under')
+      // Neither page moves or resizes while it turns, so measure them once:
+      // reading layout every frame, right after PageFlip restyles the pages,
+      // forced an extra style and layout pass each frame.
+      size = [front.offsetWidth, front.offsetHeight]
+      shadowClip.style.clipPath = paperUnder(under, portrait ? 'single' : forward ? 'right' : 'left', block)
     }
     // a single page turning forward folds over a copy of itself: mark it,
     // so it shows the back of the paper instead of the page again
     if (portrait && forward) render.flippingPage?.getElement?.()?.classList.add('pf-page-back')
     if (!front) return
-    const flat = flatPart(under.style.clipPath, front.offsetWidth, front.offsetHeight)
+    const flat = flatPart(under.style.clipPath, ...size)
     front.firstElementChild?.style.setProperty('clip-path', flat ?? 'none')
-    shadowClip.style.clipPath = paperUnder(under, portrait ? 'single' : forward ? 'right' : 'left', block)
   }
 
   return {

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useReducedMotion } from 'motion/react'
 import { PageFlip } from 'page-flip'
@@ -320,9 +320,7 @@ export default function Book({ pages, page, single, onNavigate, children }) {
 
       {hosts.map((el, i) =>
         createPortal(
-          <PageFrame side={sideOf(i)} number={i + 1} holes={rings} holesY={-placeOf(i).y}>
-            {pages[i].render(sideOf(i))}
-          </PageFrame>,
+          <Page page={pages[i]} side={sideOf(i)} number={i + 1} holes={rings} holesY={-placeOf(i).y} />,
           el,
           pages[i].id,
         ),
@@ -335,6 +333,16 @@ export default function Book({ pages, page, single, onNavigate, children }) {
     </div>
   )
 }
+
+// Memoized: the book re-renders as a turn starts and lands, and redrawing every
+// page's content then stalls the first and last frames of the turn.
+const Page = memo(function Page({ page, side, number, holes, holesY }) {
+  return (
+    <PageFrame side={side} number={number} holes={holes} holesY={holesY}>
+      {page.render(side)}
+    </PageFrame>
+  )
+})
 
 export function PageFrame({ side, number, holes, holesY = 0, children }) {
   return (
